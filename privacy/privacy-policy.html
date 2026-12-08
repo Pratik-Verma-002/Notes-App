@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>Privacy Policy — Notes App</title>
+  <meta
+    name="description"
+    content="Privacy Policy for Notes App on Android. Learn how notes, Fingerprint Authentication, PIN code access, Private Chat, and website APK downloads are handled."
+  />
+  <meta name="theme-color" content="#F7F8FC" id="meta-theme-color" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Privacy Policy — Notes App" />
+  <meta property="og:description" content="Official Privacy Policy for Notes App for Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Notes App" />
+
+  <!-- Matching Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FDE047'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='16' y='14' width='32' height='36' rx='7' fill='%23FFFFFF' fill-opacity='0.94'/%3E%3Crect x='22' y='23' width='20' height='3.5' rx='1.75' fill='%230F172A'/%3E%3Crect x='22' y='31' width='14' height='3.5' rx='1.75' fill='%233B82F6'/%3E%3Ccircle cx='39' cy='41' r='4.5' fill='%23F59E0B'/%3E%3C/svg%3E"
+  />
+
+  <!-- Sync theme with index.html before render -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("notes-app-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #F7F8FC;
+      --surface-glass: rgba(255, 255, 255, 0.72);
+      --surface-glass-strong: rgba(255, 255, 255, 0.88);
+      --surface-nav: rgba(255, 255, 255, 0.68);
+      --surface-solid: #FFFFFF;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-blue: #0071E3;
+      --accent-blue-hover: #0062C4;
+      --accent-blue-soft: rgba(0, 113, 227, 0.10);
+      --accent-blue-border: rgba(0, 113, 227, 0.22);
+
+      --accent-yellow: #EAB308;
+      --accent-yellow-deep: #A16207;
+      --accent-yellow-soft: rgba(250, 204, 21, 0.20);
+      --accent-yellow-border: rgba(234, 179, 8, 0.32);
+
+      --border-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-glass: 0 12px 36px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+
+      --orb-yellow: rgba(253, 224, 71, 0.30);
+      --orb-blue: rgba(59, 130, 246, 0.16);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 9999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --container-max: 1120px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090C12;
+      --surface-glass: rgba(20, 26, 38, 0.68);
+      --surface-glass-strong: rgba(24, 31, 46, 0.86);
+      --surface-nav: rgba(16, 21, 32, 0.74);
+      --surface-solid: #151B28;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --accent-blue: #3898FF;
+      --accent-blue-hover: #5AAEFF;
+      --accent-blue-soft: rgba(56, 152, 255, 0.15);
+      --accent-blue-border: rgba(56, 152, 255, 0.30);
+
+      --accent-yellow: #FACC15;
+      --accent-yellow-deep: #FDE047;
+      --accent-yellow-soft: rgba(250, 204, 21, 0.14);
+      --accent-yellow-border: rgba(250, 204, 21, 0.26);
+
+      --border-glass: rgba(255, 255, 255, 0.11);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-glass: 0 16px 40px rgba(0, 0, 0, 0.38);
+
+      --orb-yellow: rgba(250, 204, 21, 0.10);
+      --orb-blue: rgba(56, 152, 255, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    /* Ambient Orbs */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+    }
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      top: -160px;
+      left: -120px;
+      background: radial-gradient(circle, var(--orb-yellow) 0%, transparent 70%);
+    }
+    .orb-2 {
+      width: 560px;
+      height: 560px;
+      top: -80px;
+      right: -160px;
+      background: radial-gradient(circle, var(--orb-blue) 0%, transparent 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Liquid Glass Navbar */
+    .site-header {
+      position: sticky;
+      top: 12px;
+      z-index: 1000;
+      padding-inline: 16px;
+      margin-top: 12px;
+    }
+
+    .nav-shell {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      min-height: 60px;
+      padding: 8px 14px 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-nav);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass), var(--inner-highlight), 0 0 0 1px var(--border-subtle);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FDE047 0%, #60A5FA 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.2);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill-link {
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-pill-link:hover {
+      background: var(--accent-blue-soft);
+      color: var(--text-primary);
+    }
+
+    .nav-pill-link.is-active {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-glass-strong);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent-blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .theme-icon-moon { display: block; }
+    .theme-icon-sun { display: none; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+
+    /* Page Hero */
+    .legal-hero {
+      padding: 52px 0 32px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--accent-blue);
+      margin-bottom: 14px;
+    }
+
+    .legal-title {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .legal-subtitle {
+      max-width: 660px;
+      margin: 0 auto 20px;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+    }
+
+    .legal-meta-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-glass-strong);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Glass Layout */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass), var(--inner-highlight), 0 0 0 1px var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 76px;
+      align-items: start;
+    }
+
+    /* Table of Contents */
+    .toc-card {
+      padding: 22px 20px;
+    }
+
+    .toc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    /* Document Content */
+    .legal-doc {
+      padding: 28px 22px;
+    }
+
+    .legal-section {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 96px;
+    }
+
+    .legal-section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .legal-section h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .legal-section p {
+      color: var(--text-secondary);
+      font-size: 0.965rem;
+      margin-bottom: 12px;
+    }
+
+    .legal-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-section ul {
+      margin: 10px 0 14px 20px;
+      color: var(--text-secondary);
+      font-size: 0.955rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-yellow-soft);
+      border: 1px solid var(--accent-yellow-border);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .callout-blue {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue-border);
+    }
+
+    .inline-link {
+      color: var(--accent-blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Hide secondary nav links on very small screens */
+    @media (max-width: 560px) {
+      .hide-xs { display: none; }
+    }
+
+    @media (min-width: 900px) {
+      .container { padding-inline: 28px; }
+      .legal-layout {
+        grid-template-columns: 270px 1fr;
+        gap: 28px;
+      }
+      .toc-card {
+        position: sticky;
+        top: 92px;
+      }
+      .legal-doc {
+        padding: 40px 42px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <!-- Liquid Glass Navbar -->
+  <header class="site-header" id="top">
+    <nav class="nav-shell" aria-label="Legal navigation">
+      <a href="index.html" class="brand" aria-label="Back to Notes App Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.95"/>
+            <path d="M8 8.5H16" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12.5H13.5" stroke="#0071E3" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="15" cy="16.5" r="2" fill="#F59E0B"/>
+          </svg>
+        </span>
+        <span>Notes App</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-pill-link">Home</a>
+        <a href="privacy-policy.html" class="nav-pill-link is-active hide-xs" aria-current="page">Privacy Policy</a>
+        <a href="terms-and-conditions.html" class="nav-pill-link">Terms</a>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark or light theme" title="Switch Theme">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Header -->
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Legal Documentation</span>
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-subtitle">
+          This Privacy Policy explains how <strong class="js-app-name">Notes App</strong> and its official
+          landing website handle information, permissions, and privacy controls.
+        </p>
+        <div class="legal-meta-bar">
+          <span class="meta-chip">Effective Date: <strong class="js-effective-date">December 8, 2026</strong></span>
+          <span class="meta-chip">Platform: <strong>Android &amp; Web</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Document + Sticky TOC -->
+    <section class="container legal-layout">
+      <aside class="glass-card toc-card" aria-label="Table of contents">
+        <div class="toc-title">On This Page</div>
+        <ul class="toc-list">
+          <li><a href="#overview">1. Overview</a></li>
+          <li><a href="#notes-and-private-chat">2. Notes &amp; Private Chat Data</a></li>
+          <li><a href="#biometrics-pin">3. Fingerprint &amp; PIN Access</a></li>
+          <li><a href="#permissions">4. Device Permissions</a></li>
+          <li><a href="#website-and-github">5. Website &amp; GitHub Releases</a></li>
+          <li><a href="#data-control">6. User Control &amp; Deletion</a></li>
+          <li><a href="#children">7. Children's Privacy</a></li>
+          <li><a href="#changes">8. Policy Updates</a></li>
+          <li><a href="#contact">9. Contact Information</a></li>
+        </ul>
+      </aside>
+
+      <article class="glass-card legal-doc">
+        <section class="legal-section" id="overview">
+          <h2><span class="section-num">1</span> Overview</h2>
+          <p>
+            <strong class="js-app-name">Notes App</strong> is developed by
+            <strong class="js-developer-name">the Notes App developer</strong> to provide a simple, clean
+            note-taking experience alongside a separate Private Chat section on Android devices.
+          </p>
+          <p>
+            We respect your privacy and aim to keep this policy clear, honest, and easy to understand. By
+            installing or using the application or visiting this website, you agree to the practices described
+            in this Privacy Policy.
+          </p>
+        </section>
+
+        <section class="legal-section" id="notes-and-private-chat">
+          <h2><span class="section-num">2</span> Notes &amp; Private Chat Data</h2>
+          <p>
+            When you use Notes App, you create and manage personal content such as text notes, lists, and
+            entries inside the Private Chat section.
+          </p>
+          <ul>
+            <li><strong>User-Created Content:</strong> Notes and private chat entries are created directly by you for your personal use inside the application.</li>
+            <li><strong>No Unnecessary Personal Profiling:</strong> We do not sell, rent, or trade your notes or personal content to third-party advertisers or data brokers.</li>
+            <li><strong>Device Responsibility:</strong> You are responsible for maintaining the physical security of your Android device and keeping your PIN code confidential.</li>
+          </ul>
+          <div class="callout">
+            <strong>Developer Transparency Note:</strong> If future versions of Notes App introduce optional cloud backup,
+            online messaging servers, or third-party integrations, this Privacy Policy will be updated to explain
+            exactly what data is transmitted and stored.
+          </div>
+        </section>
+
+        <section class="legal-section" id="biometrics-pin">
+          <h2><span class="section-num">3</span> Fingerprint Authentication &amp; PIN Protection</h2>
+          <p>
+            To access the Private Chat section, Notes App uses a two-step verification process: Fingerprint
+            Authentication followed by entering your previously created PIN code.
+          </p>
+          <ul>
+            <li><strong>System Biometric Handling:</strong> Fingerprint verification is processed by the Android operating system's built-in biometric framework. Notes App only receives a pass/fail confirmation from Android and <strong>never accesses, reads, or stores your raw fingerprint data</strong>.</li>
+            <li><strong>PIN Code:</strong> Your PIN code is used solely as a second access gate to unlock the Private Chat section inside the app.</li>
+            <li><strong>Honest Scope:</strong> Fingerprint and PIN verification provide app-level access control on your device and are not presented as a substitute for full-device security practices.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="permissions">
+          <h2><span class="section-num">4</span> Device Permissions</h2>
+          <p>
+            Notes App only requests Android permissions necessary to deliver its features—such as biometric
+            authentication support (for Fingerprint verification) and standard storage or network permissions
+            required by the features present in your installed version.
+          </p>
+          <p>
+            You can review or revoke app permissions at any time from your Android device's
+            <strong>Settings &rarr; Apps &rarr; Notes App &rarr; Permissions</strong>.
+          </p>
+        </section>
+
+        <section class="legal-section" id="website-and-github">
+          <h2><span class="section-num">5</span> Landing Website &amp; GitHub Releases</h2>
+          <p>
+            Our landing website is hosted on <strong>GitHub Pages</strong> and connects directly to the public
+            <strong>GitHub Releases API</strong> to display the latest version number, release date, file size,
+            and direct APK download link.
+          </p>
+          <ul>
+            <li><strong>Theme Preference:</strong> This website stores your Light/Dark mode preference locally in your browser (<code>localStorage</code>) and briefly caches release metadata in <code>sessionStorage</code> to stay within GitHub API limits.</li>
+            <li><strong>No Tracking Cookies or Ads:</strong> This website does not run third-party ad networks or invasive behavioral trackers.</li>
+            <li><strong>Third-Party Hosting:</strong> When your browser requests this webpage, queries the GitHub Releases API, or downloads an APK file, GitHub processes standard technical request data (such as IP address and browser user agent) under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub's Privacy Statement</a>.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="data-control">
+          <h2><span class="section-num">6</span> User Control &amp; Data Deletion</h2>
+          <p>
+            You remain in control of the content you create in Notes App. You may edit or delete notes within the
+            app at any time. Clearing the application's storage or uninstalling Notes App from your Android
+            device removes locally stored app data from that device.
+          </p>
+        </section>
+
+        <section class="legal-section" id="children">
+          <h2><span class="section-num">7</span> Children's Privacy</h2>
+          <p>
+            Notes App is not specifically directed toward children under the age of 13 (or the applicable digital
+            consent age in your jurisdiction), and we do not knowingly collect personal information from children.
+            If you believe a child has shared personal data with us, please contact us so we can address it promptly.
+          </p>
+        </section>
+
+        <section class="legal-section" id="changes">
+          <h2><span class="section-num">8</span> Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time as Notes App evolves. Any updates will be posted
+            on this page along with a revised Effective Date at the top. Continued use of the app after changes
+            take effect indicates acceptance of the updated policy.
+          </p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2><span class="section-num">9</span> Contact Information</h2>
+          <p>
+            If you have questions, feedback, or privacy concerns regarding Notes App, you can reach out through
+            the official project channels:
+          </p>
+          <div class="callout callout-blue">
+            <p style="margin-bottom:6px; color:var(--text-primary);">
+              <strong>Developer:</strong> <span class="js-developer-name">Notes App Developer</span>
+            </p>
+            <p style="margin-bottom:6px; color:var(--text-primary);">
+              <strong>Contact Email:</strong>
+              <a href="mailto:your-email@example.com" class="inline-link js-contact-email">your-email@example.com</a>
+            </p>
+            <p style="margin-bottom:0; color:var(--text-primary);">
+              <strong>GitHub Repository:</strong>
+              <a href="https://github.com/Pratik-Verma-002/Notes-App" target="_blank" rel="noopener noreferrer" class="inline-link js-repo-link">
+                https://github.com/Pratik-Verma-002/Notes-App
+              </a>
+            </p>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; <span id="copyright-year">2026</span> <span class="js-app-name">Notes App</span>. All rights reserved.</p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="https://github.com/Pratik-Verma-002/Notes-App" target="_blank" rel="noopener noreferrer" class="js-repo-link">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         CONFIGURABLE LEGAL DETAILS (Edit these values to match your info)
+         ====================================================================== */
+      const LEGAL_CONFIG = {
+        APP_NAME: "Notes App",
+        DEVELOPER_NAME: "Pratik Verma",
+        CONTACT_EMAIL: "your-email@example.com", // Replace with your support email
+        EFFECTIVE_DATE: "December 8, 2026",
+        GITHUB_REPO_URL: "https://github.com/Pratik-Verma-002/Notes-App"
+      };
+
+      function applyConfig() {
+        document.querySelectorAll(".js-app-name").forEach(function (el) {
+          el.textContent = LEGAL_CONFIG.APP_NAME;
+        });
+        document.querySelectorAll(".js-developer-name").forEach(function (el) {
+          el.textContent = LEGAL_CONFIG.DEVELOPER_NAME;
+        });
+        document.querySelectorAll(".js-effective-date").forEach(function (el) {
+          el.textContent = LEGAL_CONFIG.EFFECTIVE_DATE;
+        });
+        document.querySelectorAll(".js-contact-email").forEach(function (el) {
+          el.textContent = LEGAL_CONFIG.CONTACT_EMAIL;
+          el.setAttribute("href", "mailto:" + LEGAL_CONFIG.CONTACT_EMAIL);
+        });
+        document.querySelectorAll(".js-repo-link").forEach(function (el) {
+          el.setAttribute("href", LEGAL_CONFIG.GITHUB_REPO_URL);
+          if (el.textContent.trim().startsWith("http")) {
+            el.textContent = LEGAL_CONFIG.GITHUB_REPO_URL;
+          }
+        });
+        var yearEl = document.getElementById("copyright-year");
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      function initThemeToggle() {
+        var btn = document.getElementById("theme-toggle");
+        var meta = document.getElementById("meta-theme-color");
+
+        function setTheme(theme, persist) {
+          document.documentElement.setAttribute("data-theme", theme);
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#090C12" : "#F7F8FC");
+          if (persist) {
+            try { localStorage.setItem("notes-app-theme", theme); } catch (e) {}
+          }
+        }
+
+        var initial = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        setTheme(initial, false);
+
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var current = document.documentElement.getAttribute("data-theme");
+            setTheme(current === "dark" ? "light" : "dark", true);
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        applyConfig();
+        initThemeToggle();
+      });
+    })();
+  </script>
+</body>
+</html>
