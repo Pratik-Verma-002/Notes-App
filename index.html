@@ -3220,15 +3220,25 @@
       "use strict";
 
       /* ======================================================================
+      /* ======================================================================
          1. CONFIGURATION (Edit this single object to customize the website)
          ====================================================================== */
       const APP_CONFIG = {
-        // GitHub repository URL — changing this automatically updates the Releases API & repo links.
+        // Official GitHub repository configuration
+        GITHUB_OWNER: "Pratik-Verma-002",
+        GITHUB_REPO: "Notes-App",
         GITHUB_REPO_URL: "https://github.com/Pratik-Verma-002/Notes-App",
 
-        // Short session cache (in milliseconds) to reduce GitHub API rate-limit usage on quick reloads.
+        // Official APK asset filename and direct-download destination
+        APK_FILENAME: "Notes-App.apk",
+        DIRECT_DOWNLOAD_URL:
+          "https://github.com/Pratik-Verma-002/Notes-App/releases/latest/download/Notes-App.apk",
+
+        // Short session cache (in milliseconds) for release metadata only.
+        // Direct download remains independent of metadata caching.
         // Clicking "Retry" always bypasses the cache for a fresh live request.
         RELEASE_CACHE_TTL_MS: 5 * 60 * 1000,
+        RELEASE_FETCH_TIMEOUT_MS: 10000,
 
         // Configurable Android compatibility note shown in the Download section.
         ANDROID_COMPATIBILITY: "Compatible with Android smartphones & tablets (direct APK package).",
